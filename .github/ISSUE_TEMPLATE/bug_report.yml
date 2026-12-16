@@ -1,0 +1,31 @@
+﻿name: Something's wrong
+description: Diff showed something wrong, crashed, or used too much of your PC.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it again
+      description: The steps, if you know them.
+  - type: input
+    id: version
+    attributes:
+      label: Diff version
+      description: Settings > Apps > Installed apps shows it.
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Your PC
+      description: Windows version, desktop or laptop, graphics card (for example "Windows 11 24H2, laptop, Intel Arc").
+  - type: markdown
+    attributes:
+      value: "Please don't paste user names, file paths with your name, or serial numbers. Diff's own report (Home > Your report > Download) has none; read it before attaching."

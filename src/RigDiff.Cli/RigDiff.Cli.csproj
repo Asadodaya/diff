@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The program is called "rigdiff.exe" -->
+    <AssemblyName>rigdiff</AssemblyName>
+    <RootNamespace>RigDiff.Cli</RootNamespace>
+
+    <!-- Keep RigDiff light (docs/rigdiff-own-footprint.md: under 50 MB of memory). -->
+    <!-- Don't load the large language/country data; RigDiff formats dates and numbers itself. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Security: don't load add-on code named in Windows' environment settings (this can run with administrator rights). -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <!-- Clean up memory in place instead of with an extra background helper. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ask .NET to keep its memory compact. -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RigDiff.Core\RigDiff.Core.csproj" />
+    <ProjectReference Include="..\RigDiff.Service\RigDiff.Service.csproj" />
+    <ProjectReference Include="..\RigDiff.Notifier\RigDiff.Notifier.csproj" />
+    <ProjectReference Include="..\RigDiff.App\RigDiff.App.csproj" />
+  </ItemGroup>
+
+  <!-- Buff is private (founder, Dec 17, 2026): used only when its folder is present; the public Diff builds without it. -->
+  <PropertyGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <DefineConstants>$(DefineConstants);BUFF</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <ProjectReference Include="..\RigDiff.Buff\RigDiff.Buff.csproj" />
+  </ItemGroup>
+
+</Project>

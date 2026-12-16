@@ -1,0 +1,9 @@
+﻿<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RigDiff.App/RigDiff.App.csproj" />
+    <Project Path="src/RigDiff.Cli/RigDiff.Cli.csproj" />
+    <Project Path="src/RigDiff.Core/RigDiff.Core.csproj" />
+    <Project Path="src/RigDiff.Notifier/RigDiff.Notifier.csproj" />
+    <Project Path="src/RigDiff.Service/RigDiff.Service.csproj" />
+  </Folder>
+</Solution>

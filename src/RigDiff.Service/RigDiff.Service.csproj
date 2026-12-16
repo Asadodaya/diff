@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RigDiff's background service (roadmap step 4). It runs inside rigdiff.exe when Windows starts it
+       as a service ("rigdiff service-run"); this project holds the service's logic. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft's package for running as a Windows service. Approved by the founder on Dec 2, 2026. -->
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RigDiff.Core\RigDiff.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Buff is private (founder, Dec 17, 2026): used only when its folder is present; the public Diff builds without it. -->
+  <PropertyGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <DefineConstants>$(DefineConstants);BUFF</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <ProjectReference Include="..\RigDiff.Buff\RigDiff.Buff.csproj" />
+  </ItemGroup>
+
+</Project>

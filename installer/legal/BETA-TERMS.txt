@@ -1,0 +1,74 @@
+DIFF CLOSED BETA - TERMS OF USE
+Version 1, 15 December 2026
+
+Please read these terms. By choosing "I accept" and installing Diff, you agree
+to them. If you don't agree, choose "I do not accept" and the setup stops.
+
+WHO MAKES DIFF
+Diff (including its premium part, Buff) is made by RigDiff ("we").
+Contact: hello.rigdiff@outlook.com
+
+1. WHAT THIS IS
+This is a test version of Diff, given to you free of charge, so we can find
+mistakes before Diff is released. It is not finished. Some things may be
+wrong, missing or change without notice.
+
+2. WHO MAY USE IT
+You may install Diff only on a PC you own, or that you are allowed to change.
+You must be old enough to agree to these terms where you live (or have a
+parent's or guardian's agreement).
+
+3. WHAT DIFF DOES TO YOUR PC
+- Diff reads Windows' own records (updates, drivers, apps, how much each app
+  writes to your drives, uses of the processor and memory) and stores what it
+  finds on this PC. See the privacy notice shown next.
+- Diff changes nothing on its own. Buff changes something only after you say
+  yes to that change, or to a kind of clean-up you switched on yourself in
+  Buff's settings.
+- Most of Buff's changes can be undone in Diff. Deleting temporary files
+  can't be undone; Buff says so before you say yes.
+- Before changing Windows' settings, Buff makes sure a Windows restore point
+  exists from the last day. Windows decides whether a restore point can be
+  made; if it can't, Buff doesn't go ahead.
+- Diff never stops, limits or removes anti-cheat or security software, never
+  touches Windows' own system parts, does nothing while a game runs, and
+  never reads or changes a game's memory or files.
+
+4. PLEASE BACK UP
+Before using Buff, keep a backup of anything important on your PC. Test
+software can have mistakes, and a backup is the only sure way back.
+
+5. BUFF CODES
+A Buff code is for you personally. Please don't share or sell it. It ends on
+the date it was made for, and we may end it earlier if it is shared.
+
+6. FEEDBACK
+If you send us feedback (messages, screenshots, reports), we may use it to
+improve Diff, without owing you anything for it. Please don't send us
+anything you don't want us to keep; see the privacy notice for what we do
+with it.
+
+7. KEEP IT TO THE BETA
+Please don't copy Diff, give it to others, take it apart, or publish reviews
+or screenshots of it without asking us first.
+
+8. NO PROMISES
+As far as the law where you live allows, Diff is given "as is", without
+promises that it works without mistakes or suits a particular purpose.
+
+9. LIMITS ON RESPONSIBILITY
+As far as the law where you live allows, we are not responsible for loss of
+data, lost profits, or indirect damage from using this test version, and our
+total responsibility is limited to the amount you paid for it, which is zero.
+Nothing in these terms limits responsibility that can't be limited by law,
+such as for death or personal injury caused by negligence, for fraud, or your
+rights as a consumer under the law of your country.
+
+10. ENDING
+You can stop at any time by uninstalling Diff; the uninstaller asks whether to
+delete Diff's records too. We may end the beta at any time. These terms end
+when the beta ends or you uninstall Diff, except sections 6, 8 and 9.
+
+11. CHANGES
+If we change these terms, the new terms come with a new version of Diff and
+you'll be asked to accept them again.

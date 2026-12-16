@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RigDiff's desktop app (roadmap step 6): a window that shows the designed screens (HTML/CSS, from the
+       design canvas) with WebView2, Windows' built-in web engine. Reads RigDiff's local data only; never goes online. -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>rigdiff-app</AssemblyName>
+    <RootNamespace>RigDiff.App</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Security: don't load add-on code named in Windows' environment settings (this can run with administrator rights). -->
+    <StartupHookSupport>false</StartupHookSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RigDiff.Core\RigDiff.Core.csproj" />
+    <ProjectReference Include="..\RigDiff.Service\RigDiff.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The screens (HTML, CSS, JavaScript, fonts), copied next to the program. -->
+    <None Include="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" LinkBase="wwwroot" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Microsoft's package for showing web-made screens in a Windows app (engine ships with Windows 11). Approved by the founder on Dec 7, 2026. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <!-- Buff is private (founder, Dec 17, 2026): used only when its folder is present; the public Diff builds without it. -->
+  <PropertyGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <DefineConstants>$(DefineConstants);BUFF</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('..\RigDiff.Buff\RigDiff.Buff.csproj')">
+    <ProjectReference Include="..\RigDiff.Buff\RigDiff.Buff.csproj" />
+  </ItemGroup>
+
+</Project>

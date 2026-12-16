@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RigDiff's notifier (roadmap step 4d, founder's choice): a tiny program that starts at sign-in, has no window,
+       and shows Windows notifications for the background service's early warnings. -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>rigdiff-notifier</AssemblyName>
+    <RootNamespace>RigDiff.Notifier</RootNamespace>
+    <!-- Built into .NET on Windows (no package): shows notifications through the notification area. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RigDiff.Core\RigDiff.Core.csproj" />
+  </ItemGroup>
+
+</Project>

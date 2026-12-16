@@ -1,0 +1,14 @@
+# Build output (created by .NET, never saved in Git)
+bin/
+obj/
+*.user
+.vs/
+
+# Scan reports may describe this PC; keep them out of the project
+*-report*.txt
+ssd-check-*.txt
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+installer/out/

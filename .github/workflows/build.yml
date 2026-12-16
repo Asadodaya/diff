@@ -1,0 +1,28 @@
+﻿# Builds Diff and runs the tests that don't need a real graphics card, on every change.
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build RigDiff.slnx -warnaserror
+      - name: Tests
+        shell: pwsh
+        working-directory: tests
+        run: |
+          $failed = 0
+          foreach ($t in "PcScoreTests", "SpeedUpTests", "MeasurementTests") {
+            dotnet run "$t.cs"
+            if ($LASTEXITCODE -ne 0) { $failed++ }
+          }
+          exit $failed

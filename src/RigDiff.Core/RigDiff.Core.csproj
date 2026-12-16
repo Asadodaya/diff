@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built into .NET on Windows (not a NuGet download): gives access to the Windows event logs. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Microsoft's wrapper around Windows' built-in database engine (esent.dll). Used to read Windows' own
+         per-app history (SRUM, roadmap step 3). Approved by the founder on Dec 2, 2026. -->
+    <PackageReference Include="ManagedEsent" Version="2.0.0" />
+    <!-- Local database (roadmap step 4). Microsoft's SQLite library, set to use the SQLite that's built into
+         Windows (winsqlite3.dll) instead of shipping its own. Approved by the founder on Dec 2, 2026. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2" />
+    <PackageReference Include="SQLitePCLRaw.bundle_winsqlite3" Version="2.1.11" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,67 @@
+DIFF - PRIVACY NOTICE
+Version 1, 15 December 2026
+
+The short version: Diff keeps everything on this PC. It sends nothing to us
+or anyone else.
+
+WHAT DIFF READS
+From Windows' own records on this PC:
+- Windows' version, updates, drivers, installed apps and their versions,
+  services, scheduled tasks and programs that start with Windows.
+- How much each app writes to your drives, how much processor and memory it
+  uses, and how much it uses the internet (how much only - never where to or
+  what).
+- Windows' own record of app use from before Diff was installed (so Diff can
+  compare right away).
+- Drive space and health, graphics card, memory and BIOS details.
+- Power: the power plan and settings, which devices may wake the PC, when it
+  slept and what woke it, how much memory is in use, and the graphics card's
+  power draw. On laptops, Windows' battery report: how much the battery holds
+  now and when new, charge cycles, and how much battery was used in use and
+  asleep. The battery's serial number and the PC's name in that report are
+  never kept.
+- Which games Windows recognises and when they ran. Frame timings only for
+  games you said yes to, read from outside the game.
+
+WHAT DIFF STORES, AND WHERE
+Only on this PC:
+- C:\ProgramData\RigDiff - Diff's records and its service's log. Old records
+  are removed after 60 days to a year; the list of updates and game times is
+  kept.
+- Your own AppData\Local\RigDiff folder - your settings, Buff's list of
+  changes and the window's working files.
+Programs are recorded by their file name only (for example chrome.exe).
+
+WHAT DIFF NEVER STORES
+User names, the names of your documents or files, serial numbers, web
+addresses, or anything you type.
+
+WHAT DIFF SENDS
+Nothing. Diff has no code that connects to the internet. A few things you
+start yourself go online through other programs: opening a source link opens
+your web browser, and undoing the removal of a Windows app can download it
+again from the Microsoft Store.
+
+OTHER PEOPLE ON THIS PC
+Other people with an account on this PC can read Diff's records: which apps
+and games were used and how much, not by whom. Only Windows and
+administrators can change them.
+
+DELETING EVERYTHING
+Uninstall Diff (Windows Settings > Apps > Installed apps > Diff). The
+uninstaller asks whether to delete Diff's records too; choose Yes.
+
+FEEDBACK YOU SEND US
+Diff sends nothing by itself. If you choose to send us feedback, by message,
+email or screenshot, we receive what you send, including your name or address
+if it's on it. We use it only to fix and improve Diff, don't share or sell it,
+and delete it when the beta ends, or sooner if you ask. Please check
+screenshots for anything private before sending. You can ask us what we hold
+about you, or ask us to delete it, at:
+hello.rigdiff@outlook.com
+
+CHILDREN
+Diff doesn't collect anything about anyone, children included.
+
+CHANGES
+A new version of this notice comes with a new version of Diff.

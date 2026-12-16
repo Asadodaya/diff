@@ -1,0 +1,11 @@
+﻿name: An idea
+description: Something Diff should show or do.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you'd like Diff to show or do, and why it would help you.
+    validations:
+      required: true
