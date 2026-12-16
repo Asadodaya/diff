@@ -58,4 +58,4 @@ Tests: `cd tests; dotnet run PcScoreTests.cs` (each file in `tests` runs on its 
 - How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
-[Apache 2.0](LICENSE).
+[Apache 2.0](LICENSE). Made by Asadodaya.

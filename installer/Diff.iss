@@ -15,8 +15,8 @@ AppId={{EB2C0F1D-5581-43FD-A6F7-8400323CA5A7}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-; Publisher: placeholder until the company name is decided.
-AppPublisher=RigDiff
+; Publisher: the studio, Asadodaya (founder, Dec 17, 2026). Folder names stay RigDiff: Diff's code expects them.
+AppPublisher=Asadodaya
 DefaultDirName={autopf}\RigDiff
 DisableDirPage=yes
 DefaultGroupName={#AppName}
