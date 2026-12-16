@@ -28,8 +28,8 @@ Only on this PC:
 - C:\ProgramData\RigDiff - Diff's records and its service's log. Old records
   are removed after 60 days to a year; the list of updates and game times is
   kept.
-- Your own AppData\Local\RigDiff folder - your settings, Buff's list of
-  changes and the window's working files.
+- Your own AppData\Local\RigDiff folder - your settings, the latest
+  "Test my rig" result and the window's working files.
 Programs are recorded by their file name only (for example chrome.exe).
 
 WHAT DIFF NEVER STORES
