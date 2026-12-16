@@ -3,25 +3,25 @@ window.DIFF_SAMPLE = {
   generated: "7 Dec 2026, 05:40",
   service: { running: true, state: "Running", processor: "0.006%", memory: "42 MB", updatesRecorded: 165 },
   updates: [
-    { id: 1, kind: "BIOS", name: "BIOS (Gigabyte B450 AORUS ELITE)", versions: "F62c â†’ F68d", when: "6 Dec, 08:47", whenLong: "6 Dec 2026 at 08:47",
+    { id: 1, kind: "BIOS", name: "BIOS (Gigabyte B450 AORUS ELITE)", versions: "F62c → F68d", when: "6 Dec, 08:47", whenLong: "6 Dec 2026 at 08:47",
       describe: "BIOS (Gigabyte B450 AORUS ELITE): updated from F62c to F68d (at 08:47)", level: "ok", verdict: "Nothing alarming so far.",
       checking: "Checking: day 1 of up to 7", beforeWatching: false, together: 0, changed: "",
       changes: [ { area: "Drivers", sentence: "Driver added: ACPI Thermal Zone 10.0.26100.9974", level: "Info" } ], warnings: [] },
-    { id: 2, kind: "Driver", name: "NVIDIA GeForce RTX 2070 SUPER", versions: "621.40 â†’ 621.47", when: "2 Dec, 10:52", whenLong: "2 Dec 2026 at 10:52",
+    { id: 2, kind: "Driver", name: "NVIDIA GeForce RTX 2070 SUPER", versions: "621.40 → 621.47", when: "2 Dec, 10:52", whenLong: "2 Dec 2026 at 10:52",
       describe: "NVIDIA GeForce RTX 2070 SUPER: updated from 621.40 to 621.47 (at 10:52)", level: "none",
       verdict: "Installed before RigDiff was watching. Windows' own records give a before and after.",
       checking: "Not checked", beforeWatching: true, together: 3, changed: "Not recorded: RigDiff wasn't watching yet.", changes: [], warnings: [],
       beforeAfter: [
-        { app: "NVIDIA Display Container", related: true, measure: "Drive writes an hour", before: "18 MB Â· ran 160 hours", after: "17 MB Â· ran 98 hours", change: "About the same", level: "same" },
-        { app: "NVIDIA App", related: true, measure: "Drive writes an hour", before: "6 MB Â· ran 40 hours", after: "2 MB Â· ran 31 hours", change: "3Ã— less", level: "none" } ],
+        { app: "NVIDIA Display Container", related: true, measure: "Drive writes an hour", before: "18 MB · ran 160 hours", after: "17 MB · ran 98 hours", change: "About the same", level: "same" },
+        { app: "NVIDIA App", related: true, measure: "Drive writes an hour", before: "6 MB · ran 40 hours", after: "2 MB · ran 31 hours", change: "3× less", level: "none" } ],
       elsewhere: [
-        { app: "Example game launcher", related: false, measure: "Drive writes an hour", before: "40 MB Â· ran 12 hours", after: "310 MB Â· ran 9 hours", change: "7.8Ã— more", level: "watch" } ],
+        { app: "Example game launcher", related: false, measure: "Drive writes an hour", before: "40 MB · ran 12 hours", after: "310 MB · ran 9 hours", change: "7.8× more", level: "watch" } ],
       beforeAfterNote: "From Windows' own records: per hour each app ran, in the 7 days before the update and since (98 hours of records, worked out 7 Dec at 05:50). Updates installed since can also play a part." },
-    { id: 3, kind: "App", name: "Example app", versions: "1.0 â†’ 1.1", when: "5 Dec, 15:41", whenLong: "5 Dec 2026 at 15:41",
+    { id: 3, kind: "App", name: "Example app", versions: "1.0 → 1.1", when: "5 Dec, 15:41", whenLong: "5 Dec 2026 at 15:41",
       describe: "Example app: updated from 1.0 to 1.1 (at 15:41)", level: "bad",
       verdict: "Early warning: example.exe writes about 24 GB an hour to your drives.", checking: "Checking: day 2 of up to 7",
       beforeWatching: false, together: 0, changed: "", changes: [],
-      beforeAfter: [ { app: "example.exe", related: true, measure: "Drive writes an hour", before: "20 MB Â· ran 30 hours", after: "24 GB Â· ran 20 hours", change: "1229Ã— more", level: "bad" } ],
+      beforeAfter: [ { app: "example.exe", related: true, measure: "Drive writes an hour", before: "20 MB · ran 30 hours", after: "24 GB · ran 20 hours", change: "1229× more", level: "bad" } ],
       elsewhere: [], beforeAfterNote: "From Windows' own records: per hour each app ran, in the 7 days before the update and since (20 hours of records, worked out 7 Dec at 05:50).",
       warnings: [ "Early warning: example.exe writes about 24 GB an hour to your drives. Usually about 20 MB an hour on this PC (1200x more now). This started after: Example app 1.1." ] }
   ],
@@ -65,15 +65,15 @@ window.DIFF_SAMPLE = {
     filters: ["All", "Drive", "Memory", "Processor", "Internet"],
     note: "Drive writes and internet: Windows' own records, per day each app ran (usual = 7 to 30 days ago), worked out 7 Dec at 06:13. Memory and processor: RigDiff's own looks every 10 minutes (never while you game); 0 days recorded so far, so their usual shows after about 10 more days.",
     list: [
-      { name: "NVIDIA Container", detail: "nvcontainer.exe Â· ran on 7 of the last 7 days", key: "1.4 GB a day written", tag: "Moderate", level: "watch", cats: ["Drive"],
-        verdict: "NVIDIA Container writes 1.4 GB a day to your drives this week: 2.3Ã— its usual (600 MB).", metric: "Drive writes a day",
+      { name: "NVIDIA Container", detail: "nvcontainer.exe · ran on 7 of the last 7 days", key: "1.4 GB a day written", tag: "Moderate", level: "watch", cats: ["Drive"],
+        verdict: "NVIDIA Container writes 1.4 GB a day to your drives this week: 2.3× its usual (600 MB).", metric: "Drive writes a day",
         usual: "600 MB", now: "1.4 GB", nowLabel: "This week", u: 600, n: 1400, max: 1540, scale: "Per day it ran. Usually = its typical day 7 to 30 days ago",
         metrics: [ { name: "Data sent online a day", before: "2 MB", after: "2 MB", u: 2, n: 2, level: "none" }, { name: "Memory", before: "not known yet", after: "180 MB now", u: 0, n: 180, known: false, level: "none" } ] },
-      { name: "Discord", detail: "Discord.exe Â· ran on 6 of the last 7 days", key: "620 MB memory now", tag: "Fine", level: "none", cats: ["Memory"],
+      { name: "Discord", detail: "Discord.exe · ran on 6 of the last 7 days", key: "620 MB memory now", tag: "Fine", level: "none", cats: ["Memory"],
         verdict: "Discord is using 620 MB of memory right now. There isn't enough history for a usual yet.", metric: "Memory",
         usual: "Not known yet", now: "620 MB", nowLabel: "Right now", u: 0, n: 0.62, known: false, max: 32, scale: "Scale: all 32 GB of memory in your PC",
         metrics: [ { name: "Drive writes a day", before: "300 MB", after: "320 MB", u: 300, n: 320, level: "none" } ] },
-      { name: "Google Chrome", detail: "chrome.exe Â· ran on 7 of the last 7 days", key: "900 MB a day written", tag: "Fine", level: "none", cats: ["Drive"],
+      { name: "Google Chrome", detail: "chrome.exe · ran on 7 of the last 7 days", key: "900 MB a day written", tag: "Fine", level: "none", cats: ["Drive"],
         verdict: "Google Chrome is behaving as usual.", metric: "Drive writes a day",
         usual: "850 MB", now: "900 MB", nowLabel: "This week", u: 850, n: 900, max: 990, scale: "Per day it ran. Usually = its typical day 7 to 30 days ago",
         metrics: [ { name: "Data sent online a day", before: "120 MB", after: "110 MB", u: 120, n: 110, level: "none" } ] }
@@ -146,9 +146,9 @@ window.DIFF_SAMPLE_HEADSUP = {
   S.hardware.rows.forEach((r) => { r.short = short[r.label] || null; });
   S.gaming.games.forEach((g) => g.sessions.forEach((s, i) => { s.at = `2026-12-${i ? "06" : "10"}T12:00:00`; }));
   S.apps.top = [["Google Chrome", 1717], ["Claude", 1223], ["Steam", 599]].map(([name, mb]) => ({ name, icon: null, bytes: mb * 1048576, text: mb > 1000 ? `${(mb / 1024).toFixed(2)} GB` : `${mb} MB` }));
-  S.apps.list.forEach((a, i) => Object.assign(a, { exe: a.detail.split(" Â· ")[0], icon: null, days: [1, 2, 3, 4, 5].map((d) => ({ day: `${d + 1} Dec`, mb: d === 4 && i === 1 ? null : 180 + i * 300 + d * 20 })),
+  S.apps.list.forEach((a, i) => Object.assign(a, { exe: a.detail.split(" · ")[0], icon: null, days: [1, 2, 3, 4, 5].map((d) => ({ day: `${d + 1} Dec`, mb: d === 4 && i === 1 ? null : 180 + i * 300 + d * 20 })),
     memoryNow: `${200 + i * 400} MB`, writesUsual: ["600 MB", "300 MB", "850 MB"][i], writesNow: ["1.4 GB", "320 MB", "900 MB"][i],
-    chip: ["2.3Ã— more", "No usual yet", "Usual"][i], chipAbout: i ? "" : "drive writes", headline: i ? null : "NVIDIA Container is writing more to your drives than usual" }));
+    chip: ["2.3× more", "No usual yet", "Usual"][i], chipAbout: i ? "" : "drive writes", headline: i ? null : "NVIDIA Container is writing more to your drives than usual" }));
   // An example of a bad case: one app writes far more, and another update won a little back.
   S.pc = { score: 62, headline: "Your PC works harder than usual", summary: "30 days of updates cost it 34.5 points. The rest of the PC wrote more than usual, which cost 2.5.",
     areas: [["Drive writes", "74% more than usual", "cost"], ["Start-up", "1 new program", "cost"], ["Hardware limits", "None lowered", "ok"], ["Drive space", "C: is 78% full", "ok"], ["Memory", "Usual known from 12 Dec", "waiting"], ["Processor", "Usual known from 12 Dec", "waiting"]].map(([name, detail, state]) => ({ name, detail, state })),
