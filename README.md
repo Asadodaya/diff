@@ -8,6 +8,12 @@ Free and open source. Diff watches Windows, driver and app updates and tells you
 
 **Status:** beta. It works on the PCs it has been tested on; expect rough edges. Tested so far on Windows 11 with an NVIDIA graphics card; laptops and AMD or Intel graphics are next.
 
+![Diff's Home screen: the PC score and what moved it](docs/screenshots/home.png)
+
+<p><img src="docs/screenshots/updates.png" width="49%" alt="An update's page: what it changed, by how much"> <img src="docs/screenshots/gaming.png" width="49%" alt="Gaming: is your graphics card held back?"></p>
+
+*Screenshots show Diff's example data.*
+
 ## What it does
 - **Every update, rated.** Windows updates, drivers, Store apps and desktop apps, each with plain sentences: what changed, by how much, since when. A score for each, and one for the whole PC.
 - **Before, Now, Verdict.** What the update's apps did in the 7 days before it (from Windows' own records), a close look in the first 2 hours, and a verdict after 7 days of use.
