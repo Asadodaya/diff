@@ -1,0 +1,7 @@
+<Project>
+  <!-- Privacy: never build this PC's folder path into Diff's files (it named the build folder, e.g. in the .pdb path).
+       Release builds only (Debug keeps real paths); paths start at X:\ instead (founder, Dec 17, 2026). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=X:\</PathMap>
+  </PropertyGroup>
+</Project>
