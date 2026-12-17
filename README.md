@@ -33,6 +33,8 @@ Download the setup from [Releases](../../releases) and run it. Needs Windows 10 
 
 Uninstall from Settings > Apps. It asks whether to delete Diff's records too.
 
+Code signing: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (see [Code signing policy](CODE_SIGNING_POLICY.md)). Until signing starts, Windows may warn before the setup runs; see the [release notes](../../releases/latest).
+
 ## Build it yourself
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) on Windows.
 
