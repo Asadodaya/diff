@@ -123,7 +123,9 @@ button.heads { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; g
 input.code { flex: 1; min-width: 0; font: inherit; font-family: ui-monospace, Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #8884); background: transparent; color: inherit; }
 /* Caption under the logo (founder, Dec 15, 2026) */
 .side .tagline { font-size: 10.5px; line-height: 1.3; color: var(--soft); padding: 0 12px 26px; margin-top: -15px; }
-@media (max-width: 980px) { .side .tagline { display: none; } }
+/* The studio, said quietly (founder, Dec 17, 2026). */
+.side .byline { font-size: 11px; line-height: 1.3; color: var(--soft); padding: 0 12px 26px; margin-top: -15px; }
+@media (max-width: 980px) { .side .tagline, .side .byline { display: none; } }
 /* What Buff does and how (founder, Dec 15, 2026): tiles with big icons, joined by arrows */
 h2.big { font-size: 18px; } h2.sp { margin-top: 26px; }
 /* Colours for Buff's tiles: pink like the Buff bolt, into purple (what it cleans) and purple into blue (how). */
