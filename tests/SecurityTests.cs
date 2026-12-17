@@ -68,6 +68,13 @@ try
     // Not being an administrator, this test can't add the choices file once the new folder is protected: that part is expected to stop it.
     Throws(() => SecureFolder.Lock(linked, me));
     Check("A link in place of the folder becomes a real folder", !new DirectoryInfo(linked).Attributes.HasFlag(FileAttributes.ReparsePoint) && File.Exists(Path.Combine(outside, "keep.txt")));
+
+    // The two files anyone may write: a normal one is read, a huge one is refused (Dec 17, 2026).
+    string small = Path.Combine(outside, "small.json"), huge = Path.Combine(outside, "huge.json");
+    File.WriteAllText(small, "{\"games\":{}}");
+    File.WriteAllText(huge, new string(' ', SecureFolder.MostBytes + 1));
+    Check("A normal choices file is read", SecureFolder.ReadSmall(small).Contains("games"));
+    Check("A file over 64 KB is refused, not read", Throws(() => SecureFolder.ReadSmall(huge)));
 }
 finally
 {

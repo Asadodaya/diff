@@ -76,7 +76,7 @@ public static class SpeedUp
     {
         try
         {
-            string text = File.ReadAllText(RequestFile).TrimStart();
+            string text = SecureFolder.ReadSmall(RequestFile).TrimStart();
             var all = text.StartsWith('[')
                 ? JsonSerializer.Deserialize<List<SpeedUpRequest>>(text, Json) ?? []
                 : [JsonSerializer.Deserialize<SpeedUpRequest>(text, Json)!];

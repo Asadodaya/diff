@@ -22,7 +22,7 @@ public sealed class GamingChoices
     {
         try
         {
-            var c = JsonSerializer.Deserialize<GamingChoices>(File.ReadAllText(FilePath)) ?? new GamingChoices();
+            var c = JsonSerializer.Deserialize<GamingChoices>(SecureFolder.ReadSmall(FilePath)) ?? new GamingChoices();
             c.Games = new Dictionary<string, string>(c.Games, StringComparer.OrdinalIgnoreCase);
             return c;
         }

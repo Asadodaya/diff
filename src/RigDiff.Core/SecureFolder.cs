@@ -18,6 +18,22 @@ public static class SecureFolder
 
     public static string DataFolder => Path.GetDirectoryName(Database.DefaultPath)!;
 
+    /// <summary>The most a file anyone on the PC may write here can hold (the two above). Far more than they need.</summary>
+    public const int MostBytes = 64 * 1024;
+
+    /// <summary>
+    /// Reads one of the two files people on the PC may write, which the service (full rights) also reads. A bigger
+    /// file than these ever need is refused (IOException), so nobody can slow the service down with a huge one.
+    /// Found in the security check of Dec 17, 2026.
+    /// </summary>
+    public static string ReadSmall(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        if (stream.Length > MostBytes) throw new IOException($"{Path.GetFileName(path)} is larger than {MostBytes / 1024} KB; ignored.");
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
     /// <summary>Locks the folder and everything in it (needs administrator rights). Says what it corrected, for the log.</summary>
     /// <param name="owner">For tests only: who owns the files afterwards (normally Administrators).</param>
     public static IReadOnlyList<string> Lock(string? folder = null, SecurityIdentifier? owner = null)
