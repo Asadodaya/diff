@@ -116,7 +116,7 @@ begin
   begin
     if not UninstallSilent() then
       if MsgBox('Diff is removed.' + #13#10#13#10 +
-        'Also delete Diff''s records on this PC (update history, scores, settings, and the copies Buff kept so its changes could be undone)?' + #13#10#13#10 +
+        'Also delete Diff''s records on this PC (update history, scores, settings, and any copies kept so changes could be undone)?' + #13#10#13#10 +
         'Choose No to keep them, so Diff remembers your history if you install it again.',
         mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
       begin
