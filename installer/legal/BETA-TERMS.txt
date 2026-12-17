@@ -6,7 +6,7 @@ to them. If you don't agree, choose "I do not accept" and the setup stops.
 
 WHO MAKES DIFF
 Diff is made by Asadodaya ("we").
-Contact: hello.rigdiff@outlook.com
+Contact: hello@asadodaya.com
 
 1. WHAT THIS IS
 This is a beta (test) version of Diff, given to you free of charge, so we can

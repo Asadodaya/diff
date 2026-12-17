@@ -3,7 +3,7 @@
 Diff runs a background service with administrator rights, so security problems matter. Thank you for reporting them.
 
 ## Reporting a problem
-Please **don't open a public issue**. Email **hello.rigdiff@outlook.com** with "Security" in the subject, and include:
+Please **don't open a public issue**. Email **hello@asadodaya.com** with "Security" in the subject, and include:
 - what you found and how to reproduce it;
 - the Diff version (Settings > Apps > Installed apps shows it);
 - your Windows version.
