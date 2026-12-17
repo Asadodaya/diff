@@ -62,7 +62,7 @@ Filename: "{app}\rigdiff-notifier.exe"; Flags: nowait runasoriginaluser skipifdo
 Filename: "{app}\rigdiff-app.exe"; Description: "Open Diff now"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [UninstallRun]
-; Remove the service, Buff's Windows task, the notifier at sign-in, and close Diff's windows. Changes Buff made stay.
+; Remove the service, the notifier at sign-in and any Windows task Diff added, and close Diff's windows.
 Filename: "{app}\rigdiff.exe"; Parameters: "setup-remove"; RunOnceId: "DiffRemove"; Flags: runhidden waituntilterminated
 
 [Code]

@@ -1,4 +1,10 @@
 <Project>
+  <!-- Every Diff file says what it is and who made it (SignPath, which signs Diff, checks the product name and version). -->
+  <PropertyGroup>
+    <Product>Diff</Product>
+    <Company>Asadodaya</Company>
+    <Copyright>Copyright 2026 Asadodaya. Apache License 2.0.</Copyright>
+  </PropertyGroup>
   <!-- Privacy: never build this PC's folder path into Diff's files (it named the build folder, e.g. in the .pdb path).
        Release builds only (Debug keeps real paths); paths start at X:\ instead (founder, Dec 17, 2026). -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">

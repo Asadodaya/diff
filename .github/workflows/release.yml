@@ -1,0 +1,49 @@
+# Builds Diff's setup on GitHub from this repository's source code, for a release.
+# Start it by pushing a tag like v0.3.16, or by hand from the Actions tab.
+# It makes a DRAFT release (only the repo owner sees it) with the unsigned setup; once SignPath signing is set up,
+# a signing step goes between "Build the setup" and "Draft the release".
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, like 0.3.16"
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Version
+        id: v
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.event_name }}" -eq "push") { "${{ github.ref_name }}".TrimStart("v") } else { "${{ inputs.version }}" }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 0.3.16, not '$v'." }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Build the setup
+        shell: pwsh
+        run: ./installer/build.ps1 -Version ${{ steps.v.outputs.version }}
+      - name: Keep the setup with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: Diff-Setup-${{ steps.v.outputs.version }}
+          path: installer/out/Diff-Setup-${{ steps.v.outputs.version }}.exe
+      - name: Draft the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ steps.v.outputs.version }}"
+          gh release create "v$v" "installer/out/Diff-Setup-$v.exe" --draft --title "Diff $v" --notes "Beta. See CHANGELOG.md." --target "${{ github.sha }}"
