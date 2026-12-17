@@ -15,4 +15,4 @@ The first version anyone can download. Not signed yet, so Windows may warn befor
 - Diff's files no longer hold the folder they were built in.
 - Built by GitHub from this repository's code, not on a personal PC.
 
-**Windows warning:** this setup isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info**, check the app is *Diff-Setup-0.3.17.exe*, then **Run anyway**. Signing (free, through SignPath Foundation) comes in a later version.
+**Windows warning:** this setup isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info**, check the app is *Diff-Setup-0.3.17.exe*, then **Run anyway**. Signing comes in a later version.

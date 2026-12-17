@@ -1,5 +1,5 @@
 <Project>
-  <!-- Every Diff file says what it is and who made it (SignPath, which signs Diff, checks the product name and version). -->
+  <!-- Every Diff file says what it is and who made it (code signing and Windows show the product name and version). -->
   <PropertyGroup>
     <Product>Diff</Product>
     <Company>Asadodaya</Company>

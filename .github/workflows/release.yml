@@ -1,7 +1,7 @@
 # Builds Diff's setup on GitHub from this repository's source code, for a release.
 # Start it by hand from the Actions tab (Release > Run workflow). Publishing the draft makes the tag, so a tag
 # doesn't start it again.
-# It makes a DRAFT release (only the repo owner sees it) with the unsigned setup; once SignPath signing is set up,
+# It makes a DRAFT release (only the repo owner sees it) with the unsigned setup; once code signing is set up,
 # a signing step goes between "Build the setup" and "Draft the release".
 name: Release
 on:
