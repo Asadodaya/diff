@@ -1,11 +1,10 @@
 # Builds Diff's setup on GitHub from this repository's source code, for a release.
-# Start it by pushing a tag like v0.3.16, or by hand from the Actions tab.
+# Start it by hand from the Actions tab (Release > Run workflow). Publishing the draft makes the tag, so a tag
+# doesn't start it again.
 # It makes a DRAFT release (only the repo owner sees it) with the unsigned setup; once SignPath signing is set up,
 # a signing step goes between "Build the setup" and "Draft the release".
 name: Release
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
@@ -25,7 +24,7 @@ jobs:
         id: v
         shell: pwsh
         run: |
-          $v = if ("${{ github.event_name }}" -eq "push") { "${{ github.ref_name }}".TrimStart("v") } else { "${{ inputs.version }}" }
+          $v = "${{ inputs.version }}"
           if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 0.3.16, not '$v'." }
           "version=$v" >> $env:GITHUB_OUTPUT
       - name: Inno Setup
