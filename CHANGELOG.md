@@ -1,6 +1,9 @@
 # What changed
 
 ## 0.3.18 (Dec 21, 2026)
+**If you installed 0.3.17, please install this version.** In 0.3.17, Diff's background service couldn't start (a file in the setup was an older copy), so new updates weren't checked, and on some PCs the Diff window didn't open.
+
+- **Fixed:** the background service starts again, and the setup is now checked for this before it's built.
 - **If Diff can't open, it now says so:** a "Diff couldn't open" box explains what went wrong, instead of nothing happening. If WebView2 (the part of Windows that draws Diff's window) is missing, it says what to install.
 - **Diff has its own icon:** on the desktop shortcut, Start, the taskbar and the setup.
 - **The version is shown** at the bottom of the sidebar.
