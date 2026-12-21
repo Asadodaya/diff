@@ -1,6 +1,7 @@
 // Example data for previewing the screens in a plain browser (the app itself sends real data).
 window.DIFF_SAMPLE = {
   generated: "7 Dec 2026, 05:40",
+  version: "0.3.18",
   service: { running: true, state: "Running", processor: "0.006%", memory: "42 MB", updatesRecorded: 165 },
   updates: [
     { id: 1, kind: "BIOS", name: "BIOS (Gigabyte B450 AORUS ELITE)", versions: "F62c → F68d", when: "6 Dec, 08:47", whenLong: "6 Dec 2026 at 08:47",

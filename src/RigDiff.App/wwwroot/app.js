@@ -135,6 +135,7 @@
     own.replaceChildren(el("b", null, s.running ? "Checking your updates" : "Not checking"),
       s.running ? ticker : "Diff's background service isn't running, so new updates aren't checked.");
     showTick();
+    document.getElementById("ver").textContent = data && data.version ? `Version ${data.version}` : "";
     document.getElementById("themes").replaceChildren(...[["auto", "Auto"], ["day", "Day"], ["rose", "Rose"], ["night", "Night"]].map(([id, name]) => {
       const b = btn(null, () => { theme = id; try { localStorage.setItem("theme", id); } catch { /* not kept */ } applyTheme(); renderSide(); }, name);
       b.setAttribute("aria-pressed", String(id === theme));

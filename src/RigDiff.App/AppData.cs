@@ -272,6 +272,7 @@ internal static class AppData
         {
             today = DateTime.Now.ToString("yyyy-MM-dd", Inv),
             generated = DateTime.Now.ToString("d MMM yyyy, HH:mm", Inv),
+            version = Application.ProductVersion.Split('+')[0], // shown under the theme switch (founder, Dec 21, 2026)
             pc,
             updates,
             apps,
