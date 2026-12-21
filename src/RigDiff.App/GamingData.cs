@@ -120,10 +120,44 @@ internal static class GamingData
                 fps = F(s) is { } f ? $"{f.Stats.AverageFps:0}" : null,
                 low1 = F(s) is { } f1 ? $"{f1.Stats.Low1Fps:0}" : null,
                 stutters = F(s) is { } f2 ? $"{f2.Stats.StuttersPerMinute:0.#}" : null,
+                timeline = F(s) is { } f3 ? Timeline(s.Started, f3.Stats) : null,
             }).ToList(),
             byDriver = measured.Count == 0 ? null : ByDriver(name, measured),
             score,
         });
+    }
+
+    /// <summary>
+    /// A measured session moment by moment (founder, Dec 22, 2026): at most about 90 bars, each a fixed stretch of the
+    /// session, with its slow frames, slowest frame and frame rate. Only what was counted; no guess at why.
+    /// </summary>
+    private static object? Timeline(DateTime started, FrameStats f)
+    {
+        var t = f.Timeline;
+        if (t.Count < 10) return null;
+        int step = new[] { 5, 10, 15, 30, 60, 120, 300, 600 }.FirstOrDefault(n => (t.Count + n - 1) / n <= 90, 600);
+        static string Span(int seconds) => seconds < 60 ? $"{seconds} seconds" : seconds < 120 ? "1 minute" : $"{seconds / 60} minutes";
+        var bars = new List<object>();
+        int most = 0, mostAt = 0;
+        for (int at = 0; at < t.Count; at += step)
+        {
+            var part = t.Skip(at).Take(step).ToList();
+            int frames = part.Sum(p => p.Frames), slow = part.Sum(p => p.Slow);
+            double worst = part.Max(p => p.WorstMs);
+            if (slow > most) (most, mostAt) = (slow, at);
+            bars.Add(new
+            {
+                from = started.AddSeconds(at).ToString("HH:mm:ss", Inv),
+                slow,
+                worst = Math.Round(worst, 1),
+                fps = Math.Round(frames / (double)part.Count),
+            });
+        }
+        long total = t.Sum(p => (long)p.Slow);
+        string sentence = total == 0
+            ? $"No slow frames in this session ({Span(t.Count)} measured)."
+            : $"{total:N0} slow frame{(total == 1 ? "" : "s")} in {Span(t.Count)}. The most, {most:N0}, came in the {Span(step)} from {started.AddSeconds(mostAt).ToString("HH:mm", Inv)}.";
+        return new { step = Span(step), slowOver = $"{2.5 * f.TypicalFrameMs:0.#} ms", sentence, bars };
     }
 
     /// <summary>

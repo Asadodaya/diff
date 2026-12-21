@@ -692,11 +692,35 @@
     }
     if (g.byDriver) out.push(card(el("h2", null, "Gaming score by graphics driver"), el("p", "mt", g.byDriver.sentence),
       el("div", "mt", table(["Graphics driver", "Sessions", "FPS (average)", "1% low FPS", "Stutters a minute"], g.byDriver.rows.map((r) => [r.driver, String(r.sessions), r.fps, r.low1, r.stutters])))));
+    const timed = (g.sessions || []).filter((s) => s.timeline);
+    if (timed.length) out.push(momentCard(timed));
     const frames = (g.sessions || []).some((s) => s.fps);
     out.push(card(el("h2", null, "When it ran"), el("div", "mt", table(["Started", "How long", "Graphics driver", "BIOS", ...(frames ? ["FPS", "1% low", "Stutters a minute"] : [])],
       (g.sessions || []).map((s) => [s.when, s.length, s.driver, s.bios, ...(frames ? [s.fps || "–", s.low1 || "–", s.stutters || "–"] : [])])))));
     out.push(el("p", "soft", (data.gaming || {}).note || ""));
     return out;
+  }
+
+  // Moment by moment (founder, Dec 22, 2026): when the slow frames came in one session. Idea from Stuttometer; none of its code.
+  let momentAt = null;
+  function momentCard(timed) {
+    const s = timed.find((x) => x.at === momentAt) || timed[0], t = s.timeline;
+    const most = Math.max(1, ...t.bars.map((b) => b.slow));
+    const bars = el("div", "days", t.bars.map((b) => {
+      const i = el("i"); i.style.height = `${Math.max(2, b.slow / most * 110)}px`;
+      i.style.setProperty("--c", b.slow ? "var(--k4)" : "var(--line)");
+      return withTip(el("div", null, i), [`From ${b.from}`, `${b.slow} slow frame${b.slow === 1 ? "" : "s"}`, `Slowest frame: ${fmt(b.worst)} ms`, `${b.fps} FPS on average`]);
+    }));
+    const pick = timed.length > 1 ? el("div", "btns mt", timed.slice(0, 6).map((x) => {
+      const b = btn("btn", () => { momentAt = x.at; render(); }, x.when);
+      b.setAttribute("aria-pressed", String(x === s));
+      return b;
+    })) : null;
+    const first = t.bars[0], last = t.bars[t.bars.length - 1];
+    return card(el("h2", null, "Moment by moment"), el("p", "soft", `${s.when}. Each bar is ${t.step}; taller means more slow frames.`), pick,
+      el("p", "mt", t.sentence), el("div", "mt", bars),
+      el("div", "dx soft num", el("span", null, first.from), el("span", null, `Most in one bar: ${most}`), el("span", null, last.from)),
+      el("p", "note", `A slow frame took more than 2.5 times as long as a typical frame (here about ${t.slowOver}). Diff only counts frames while you play; it doesn't look at what else was busy, so it can't say why a moment was slow.`));
   }
 
   // --- Power (founder, Dec 15, 2026: everything about power and battery Diff can show) -----------------------

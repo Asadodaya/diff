@@ -17,7 +17,7 @@ public sealed record StoredFinding(long Id, DateTime At, string Level, string Ar
 /// </summary>
 public sealed class Database : IDisposable
 {
-    private const int SchemaVersion = 9;
+    private const int SchemaVersion = 10;
     private readonly SqliteConnection _connection;
 
     public static string DefaultPath => Path.Combine(
@@ -189,6 +189,9 @@ public sealed class Database : IDisposable
         // Version 3 (Dec 7, 2026): RigDiff's own drive writes per period (proof of "a few MB a day").
         if (ScalarOrNull("SELECT name FROM pragma_table_info('own_usage') WHERE name = 'bytes_written';") is null)
             Execute("ALTER TABLE own_usage ADD COLUMN bytes_written INTEGER NOT NULL DEFAULT 0;");
+        // Version 10 (Dec 22, 2026): each measured game session's second-by-second timeline (frames, slow frames, slowest frame).
+        if (ScalarOrNull("SELECT name FROM pragma_table_info('game_frames') WHERE name = 'timeline';") is null)
+            Execute("ALTER TABLE game_frames ADD COLUMN timeline BLOB;");
         // Version 8 (Dec 15, 2026): remove people's names that earlier versions stored (see Privacy.Names).
         if (stored is not null && int.TryParse(stored, out int old) && old < 8) RemoveNames(Privacy.Names());
         Execute("INSERT OR REPLACE INTO info(key, value) VALUES ('schema_version', $v);", ("$v", SchemaVersion.ToString()));
@@ -441,18 +444,42 @@ public sealed class Database : IDisposable
     public sealed record GameFrames(DateTime Started, string Game, FrameStats Stats, string? Driver, string? Bios);
 
     public void AddGameFrames(DateTime started, string game, FrameStats f) => Execute("""
-        INSERT OR REPLACE INTO game_frames(started, game, frames, seconds, average_fps, low1_fps, low01_fps, typical_ms, stutters)
-        VALUES ($s, $g, $n, $sec, $a, $l1, $l01, $t, $st);
+        INSERT OR REPLACE INTO game_frames(started, game, frames, seconds, average_fps, low1_fps, low01_fps, typical_ms, stutters, timeline)
+        VALUES ($s, $g, $n, $sec, $a, $l1, $l01, $t, $st, $tl);
         """, ("$s", Iso(started)), ("$g", game), ("$n", f.Frames), ("$sec", f.Seconds), ("$a", f.AverageFps), ("$l1", f.Low1Fps),
-        ("$l01", f.Low01Fps), ("$t", f.TypicalFrameMs), ("$st", f.Stutters));
+        ("$l01", f.Low01Fps), ("$t", f.TypicalFrameMs), ("$st", f.Stutters), ("$tl", PackTimeline(f.Timeline)));
+
+    // 6 bytes a second: frames, slow frames, slowest frame in tenths of a millisecond (each at most 65,535).
+    public static byte[] PackTimeline(IReadOnlyList<FrameSecond> t)
+    {
+        var bytes = new byte[t.Count * 6];
+        static ushort U(double v) => (ushort)Math.Clamp(Math.Round(v), 0, ushort.MaxValue);
+        for (int i = 0; i < t.Count; i++)
+        {
+            BitConverter.TryWriteBytes(bytes.AsSpan(i * 6), U(t[i].Frames));
+            BitConverter.TryWriteBytes(bytes.AsSpan(i * 6 + 2), U(t[i].Slow));
+            BitConverter.TryWriteBytes(bytes.AsSpan(i * 6 + 4), U(t[i].WorstMs * 10));
+        }
+        return bytes;
+    }
+
+    public static List<FrameSecond> UnpackTimeline(byte[] bytes)
+    {
+        var t = new List<FrameSecond>(bytes.Length / 6);
+        for (int i = 0; i + 6 <= bytes.Length; i += 6)
+            t.Add(new FrameSecond(BitConverter.ToUInt16(bytes, i), BitConverter.ToUInt16(bytes, i + 2), BitConverter.ToUInt16(bytes, i + 4) / 10.0));
+        return t;
+    }
 
     public IReadOnlyList<GameFrames> GameFramesSince(DateTime since)
     {
         var list = new List<GameFrames>();
         if (ScalarOrNull("SELECT name FROM sqlite_master WHERE type='table' AND name='game_frames';") is null) return list;
+        // The app may open the database before the service has added the timeline column (version 10).
+        string timeline = ScalarOrNull("SELECT name FROM pragma_table_info('game_frames') WHERE name = 'timeline';") is null ? "NULL" : "f.timeline";
         using var cmd = _connection.CreateCommand();
-        cmd.CommandText = """
-            SELECT f.started, f.game, f.frames, f.seconds, f.average_fps, f.low1_fps, f.low01_fps, f.typical_ms, f.stutters, s.driver, s.bios
+        cmd.CommandText = $"""
+            SELECT f.started, f.game, f.frames, f.seconds, f.average_fps, f.low1_fps, f.low01_fps, f.typical_ms, f.stutters, s.driver, s.bios, {timeline}
             FROM game_frames f LEFT JOIN game_sessions s ON s.started = f.started AND s.game = f.game
             WHERE f.started >= $t ORDER BY f.started DESC;
             """;
@@ -461,7 +488,8 @@ public sealed class Database : IDisposable
         var inv = System.Globalization.CultureInfo.InvariantCulture;
         while (r.Read())
             list.Add(new GameFrames(DateTime.Parse(r.GetString(0), inv), r.GetString(1),
-                new FrameStats(r.GetInt64(2), r.GetDouble(3), r.GetDouble(4), r.GetDouble(5), r.GetDouble(6), r.GetDouble(7), r.GetInt64(8)),
+                new FrameStats(r.GetInt64(2), r.GetDouble(3), r.GetDouble(4), r.GetDouble(5), r.GetDouble(6), r.GetDouble(7), r.GetInt64(8))
+                { Timeline = r.IsDBNull(11) ? [] : UnpackTimeline((byte[])r.GetValue(11)) },
                 r.IsDBNull(9) ? null : r.GetString(9), r.IsDBNull(10) ? null : r.GetString(10)));
         return list;
     }
