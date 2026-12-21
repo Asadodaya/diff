@@ -1,9 +1,13 @@
 # What changed
 
-## 0.3.19 (not released yet)
+## 0.3.19 (Dec 22, 2026)
+**If you play online games, please install this version.**
+
 - **Games with anti-cheat are never measured.** There's no switch for it any more, and an earlier yes no longer counts. Offline and campaign games can still be measured, after your yes.
 - **Diff no longer opens a game's process.** While waiting for a game to close, earlier versions kept the game's process open with nearly full access rights. Those rights were never used to read or change anything, but Diff shouldn't hold them. It now looks at Windows' own list of running programs instead, once every 10 seconds.
 - **Moment by moment:** for a measured game, a timeline of when the slow frames came in each session.
+
+**Windows warning:** this setup isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info**, check the app is *Diff-Setup-0.3.19.exe*, then **Run anyway**. If Smart App Control is on, Windows blocks Diff until it's signed; please keep Smart App Control on and wait for the signed version.
 
 ## 0.3.18 (Dec 21, 2026)
 **If you installed 0.3.17, please install this version.** In 0.3.17, Diff's background service couldn't start (a file in the setup was an older copy), so new updates weren't checked, and on some PCs the Diff window didn't open.
