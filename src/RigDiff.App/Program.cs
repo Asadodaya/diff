@@ -48,8 +48,33 @@ internal static class Program
         }
 #endif
         ApplicationConfiguration.Initialize();
-        Application.Run(new MainWindow());
+        // If anything goes wrong while Diff starts or runs, say so in a plain box instead of closing without a word
+        // (a tester's Diff once did nothing at all on double-click, Dec 21, 2026).
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => CantStart(e.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) CantStart(ex); };
+        try { Application.Run(new MainWindow()); }
+        catch (Exception ex) { CantStart(ex); return 1; }
         return 0;
+    }
+
+    private static bool _toldOnce;
+
+    /// <summary>Tells the person, in plain words, that Diff couldn't open, and what to send us. Then Diff closes.</summary>
+    internal static void CantStart(Exception ex)
+    {
+        if (_toldOnce) return;
+        _toldOnce = true;
+        string what = ex is WebView2RuntimeNotFoundException
+            ? "Diff needs Microsoft Edge WebView2, a free part of Windows that draws Diff's window, and it isn't on this PC.\n\n" +
+              "Install \"WebView2 Runtime\" from Microsoft's website (search for \"WebView2 Runtime download\"), then open Diff again."
+            : "Something went wrong while Diff was opening.\n\n" +
+              "Please take a screenshot of this box and send it to us (github.com/Asadodaya/diff/issues). It helps us fix it.";
+        string detail = $"{ex.GetType().Name}: {ex.Message}";
+        if (detail.Length > 400) detail = detail[..400] + "…";
+        MessageBox.Show($"{what}\n\nDetails: {detail}\nDiff {Application.ProductVersion.Split('+')[0]}",
+            "Diff couldn't open", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        Environment.Exit(1);
     }
 
     private sealed class MainWindow : Form
@@ -80,7 +105,8 @@ internal static class Program
             BackColor = Back;
             Controls.Add(_web);
             DarkTitleBar(WindowsIsDark);
-            Load += async (_, _) => await StartAsync();
+            Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!); // Diff's own icon, built into the program
+            Load += async (_, _) => { try { await StartAsync(); } catch (Exception ex) { CantStart(ex); } };
         }
 
         private async Task StartAsync()

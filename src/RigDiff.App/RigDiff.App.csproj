@@ -14,6 +14,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <!-- Security: don't load add-on code named in Windows' environment settings (this can run with administrator rights). -->
     <StartupHookSupport>false</StartupHookSupport>
+    <!-- Diff's icon (founder, Dec 21, 2026): shortcuts, taskbar and the window. -->
+    <ApplicationIcon>Assets\diff.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

@@ -29,6 +29,7 @@ OutputDir=out
 OutputBaseFilename=Diff-Setup-{#AppVersion}
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\rigdiff-app.exe
+SetupIconFile=..\src\RigDiff.App\Assets\diff.ico
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
