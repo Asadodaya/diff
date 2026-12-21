@@ -1,5 +1,13 @@
 # What changed
 
+## 0.3.18 (Dec 21, 2026)
+- **If Diff can't open, it now says so:** a "Diff couldn't open" box explains what went wrong, instead of nothing happening. If WebView2 (the part of Windows that draws Diff's window) is missing, it says what to install.
+- **Diff has its own icon:** on the desktop shortcut, Start, the taskbar and the setup.
+- **The version is shown** at the bottom of the sidebar.
+- Safer reading of the two settings files any user can change: a file larger than 64 KB is ignored.
+
+**Windows warning:** this setup isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info**, check the app is *Diff-Setup-0.3.18.exe*, then **Run anyway**. Signing comes in a later version.
+
 ## 0.3.17 (Dec 17, 2026), first public beta
 The first version anyone can download. Not signed yet, so Windows may warn before it runs (see below).
 
