@@ -20,8 +20,7 @@ internal static class GamingData
         var sessions = db.GameSessionsSince(DateTime.Now.AddDays(-30));
         var recognized = GameDetector.RecognizedGames();
         var choices = GamingChoices.Load();
-        var paths = GamingChoices.GamePaths();
-        string? acRunning = GamingChoices.AntiCheatRunning();
+        string? acRunning = GamingChoices.AlwaysOnRunning();
         var frames = db.GameFramesSince(DateTime.Now.AddDays(-90))
             .GroupBy(f => (f.Started, f.Game.ToLowerInvariant())).ToDictionary(g => g.Key, g => g.First());
         // What changed for the hardware: BIOS and graphics driver updates, plus limits an update lowered or raised.
@@ -40,7 +39,7 @@ internal static class GamingData
             .Where(s => recognized.Contains(s.Game) || s.Reason?.Contains("full screen") == true)
             .GroupBy(s => s.Game, StringComparer.OrdinalIgnoreCase)
             .Select(g => Game(g.Key, g.OrderByDescending(s => s.Started).ToList(), frames,
-                Score(g.Key, choices, GamingChoices.InFolder(g.Key, paths.GetValueOrDefault(g.Key)), acRunning)))
+                Score(g.Key, choices, GamingChoices.HasOwnAntiCheat(g.Key), acRunning)))
             .OrderByDescending(g => g.Last)
             .Select(g => g.Json)
             .ToList();
@@ -57,26 +56,30 @@ internal static class GamingData
             games,
             others = others.Count == 0 ? null
                 : "Diff also paused for apps that aren't games, because they used a lot of the graphics card: " + string.Join("; ", others) + ".",
-            note = "Frame rate, 1% lows and stutters per game come from Diff's gaming score: only for games you said yes to (on the game's " +
-                   "page), counted from outside the game with Windows' own frame records. For other games Diff measures nothing while you " +
+            note = "Frame rate, 1% lows and stutters per game come from Diff's gaming score: only for games without anti-cheat that you said yes to " +
+                   "(on the game's page), counted from outside the game with Windows' own frame records. For other games Diff measures nothing while you " +
                    "play: it records only when each game ran, and on which driver and BIOS.",
         };
     }
 
     private static string Reason(string? reason) => reason is null ? "used the graphics card" : reason.Replace("is using", "used");
 
-    /// <summary>The game's gaming-score switch: measured or not, and whether it counts as having anti-cheat (and why).</summary>
+    /// <summary>The game's gaming-score switch: measured or not. A game with anti-cheat has no switch (founder, Dec 22, 2026).</summary>
     private static object Score(string exe, GamingChoices choices, bool ownAntiCheat, string? acRunning)
     {
+        if (ownAntiCheat)
+            return new
+            {
+                measured = false, blocked = true, state = "Never measured",
+                antiCheat = (string?)"Diff doesn't measure games with anti-cheat, or games it can't check for it. While this game runs, Diff measures nothing.",
+            };
         string choice = choices.Games.GetValueOrDefault(exe) ?? "";
         bool measured = choice is GamingChoices.On or GamingChoices.OnWithAntiCheat;
         return new
         {
-            measured,
+            measured, blocked = false,
             state = measured ? "Measured while you play" : choice == GamingChoices.Off ? "Not measured (you said no)" : "Not measured (you haven't been asked yet)",
-            antiCheat = ownAntiCheat ? "This game has anti-cheat, so it needs a separate yes after a warning."
-                : acRunning is not null ? $"An anti-cheat program ({acRunning}) runs on this PC, so Diff treats this game as having anti-cheat: it needs a separate yes after a warning."
-                : null,
+            antiCheat = acRunning is not null ? $"Another game's anti-cheat ({acRunning}) runs on this PC, so measuring this game needs a separate yes after a warning." : null,
         };
     }
 

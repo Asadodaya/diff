@@ -206,7 +206,7 @@ internal static class AppData
             // The next read of Windows' records (once a day), when the before and after is worked out again.
             nextReportMs = lastRead is DateTime read ? new DateTimeOffset(read.AddDays(1)).ToUnixTimeMilliseconds() : (long?)null,
             paused = running && gameNow is not null && !keptGoing ? GamingData.Pretty(gameNow.Name) : null,
-            keepGoing = running && gameNow is not null && !GamingChoices.HasAntiCheat(gameNow.Name, GamingChoices.GamePaths().GetValueOrDefault(gameNow.Name)),
+            keepGoing = running && gameNow is not null && !GamingChoices.HasAntiCheat(gameNow.Name),
             at = mine?.Finished?.ToString("d MMMM, HH:mm", Inv),
             level = mine?.Level,
             headline = mine?.Headline,

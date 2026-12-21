@@ -144,15 +144,14 @@ public sealed class ServiceLoop(Action<string> log, string? databasePath = null)
                 var gameStarted = DateTime.Now;
                 // Nothing is written while the game runs (not even the log or the status file, footprint test
                 // Dec 10, 2026): everything about the pause is saved after the game closes.
-                // Diff's gaming score (founder, Dec 11, 2026): only for a game the person said yes to, and for a game with
-                // anti-cheat only after a separate yes. The one exception to "nothing while a game runs", by their choice. Frames are counted from outside the game and kept in memory until it closes.
+                // Diff's gaming score (founder, Dec 11, 2026): only for a game the person said yes to, and
+                // never for a game with anti-cheat (founder, Dec 22, 2026). The one exception to "nothing while a game runs", by their choice. Frames are counted from outside the game and kept in memory until it closes.
                 var (measure, whyNot) = (false, "");
                 FrameMeter? meter = null;
                 try
                 {
                     var choices = GamingChoices.Load();
-                    bool antiCheat = GamingChoices.HasAntiCheat(game.Name, GamingChoices.GamePaths().GetValueOrDefault(game.Name));
-                    (measure, whyNot) = choices.Allowed(game.Name, antiCheat);
+                    (measure, whyNot) = choices.Allowed(game.Name);
                     if (measure) meter = new FrameMeter(game.ProcessId);
                 }
                 catch (Exception e) { (measure, whyNot) = (false, $"couldn't start: {e.Message}"); meter?.Dispose(); meter = null; }
@@ -372,7 +371,7 @@ public sealed class ServiceLoop(Action<string> log, string? databasePath = null)
     private static bool WaitOutGame(RunningGame game, Func<IReadOnlyCollection<long>> ids, CancellationToken stop)
     {
         var since = DateTime.Now;
-        bool mayKeepGoing = !GamingChoices.HasAntiCheat(game.Name, GamingChoices.GamePaths().GetValueOrDefault(game.Name));
+        bool mayKeepGoing = !GamingChoices.HasAntiCheat(game.Name);
         using var keep = new CancellationTokenSource();
         using var either = CancellationTokenSource.CreateLinkedTokenSource(stop, keep.Token);
         void Check()

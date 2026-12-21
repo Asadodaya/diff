@@ -688,7 +688,7 @@
       out.push(card(el("div", "ct", el("h2", null, "Gaming score"), el("span", "score " + (g.score.measured ? "ok" : "none"), g.score.state)),
         el("p", "mt", "Frame rate, 1% lows and stutters while you play, counted from outside the game (Windows' own frame records). Nothing is put into the game, read from it or drawn over it; nothing is written until it closes."),
         g.score.antiCheat ? el("p", "soft mt", g.score.antiCheat) : null, gameResult ? el("p", "mt", gameResult.message) : null,
-        view ? el("div", "btns mt", btn("btn", () => { gameResult = null; post({ type: "gameChoice", exe: g.exe, measure: !g.score.measured }); }, g.score.measured ? "Stop measuring" : "Measure this game…")) : null));
+        view && !g.score.blocked ? el("div", "btns mt", btn("btn", () => { gameResult = null; post({ type: "gameChoice", exe: g.exe, measure: !g.score.measured }); }, g.score.measured ? "Stop measuring" : "Measure this game…")) : null));
     }
     if (g.byDriver) out.push(card(el("h2", null, "Gaming score by graphics driver"), el("p", "mt", g.byDriver.sentence),
       el("div", "mt", table(["Graphics driver", "Sessions", "FPS (average)", "1% low FPS", "Stutters a minute"], g.byDriver.rows.map((r) => [r.driver, String(r.sessions), r.fps, r.low1, r.stutters])))));

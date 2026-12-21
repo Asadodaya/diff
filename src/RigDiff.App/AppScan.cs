@@ -49,7 +49,7 @@ internal sealed class AppScan
                 Changed = game =>
                 {
                     if (game is null) return; // measuring again: the next minute report says so
-                    bool mayKeepGoing = !GamingChoices.HasAntiCheat(game.Name, GamingChoices.GamePaths().GetValueOrDefault(game.Name));
+                    bool mayKeepGoing = !GamingChoices.HasAntiCheat(game.Name);
                     Say(new { kind = "scan", state = "paused", game = GamingData.Pretty(game.Name), keepGoing = mayKeepGoing, minute, of = Length.TotalMinutes });
                 },
             };

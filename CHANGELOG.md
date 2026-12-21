@@ -1,5 +1,10 @@
 # What changed
 
+## 0.3.19 (not released yet)
+- **Games with anti-cheat are never measured.** There's no switch for it any more, and an earlier yes no longer counts. Offline and campaign games can still be measured, after your yes.
+- **Diff no longer opens a game's process.** While waiting for a game to close, earlier versions kept the game's process open with nearly full access rights. Those rights were never used to read or change anything, but Diff shouldn't hold them. It now looks at Windows' own list of running programs instead, once every 10 seconds.
+- **Moment by moment:** for a measured game, a timeline of when the slow frames came in each session.
+
 ## 0.3.18 (Dec 21, 2026)
 **If you installed 0.3.17, please install this version.** In 0.3.17, Diff's background service couldn't start (a file in the setup was an older copy), so new updates weren't checked, and on some PCs the Diff window didn't open.
 

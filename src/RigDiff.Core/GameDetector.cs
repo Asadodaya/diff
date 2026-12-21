@@ -78,8 +78,9 @@ public static class GameDetector
         var second = GpuUsage.Take();
         if (second is null) return null;
 
+        var running = ProcessSnapshot.Take(); // names from Windows' list: no process is opened
         var busiest = GpuUsage.PercentByProcess(first, second)
-            .Select(kv => (Pid: kv.Key, Percent: kv.Value, Name: NameOf(kv.Key)))
+            .Select(kv => (Pid: kv.Key, Percent: kv.Value, Name: running.GetValueOrDefault(kv.Key)?.Name ?? $"process {kv.Key}"))
             .Where(p => !NotGames.Contains(p.Name))
             .OrderByDescending(p => p.Percent)
             .FirstOrDefault();
@@ -132,30 +133,23 @@ public static class GameDetector
     }
 
     /// <summary>
-    /// Waits, doing nothing, until the game's process ends (Windows wakes RigDiff up; no repeated checking).
+    /// Waits until the game's process ends: one look at Windows' list of running programs every 10 seconds, nothing else.
+    /// The game is never opened, not even to wait for it. (Until Dec 22, 2026 this used .NET's own wait, which holds the
+    /// process open with nearly full access rights the whole time: exactly what anti-cheat watches for.)
     /// Returns false if cancelled.
     /// </summary>
     public static bool WaitUntilClosed(RunningGame game, CancellationToken cancel)
     {
-        try
+        long? started = ProcessSnapshot.Started(game.ProcessId, game.Name);
+        while (started is not null)
         {
-            using var process = Process.GetProcessById(game.ProcessId);
-            process.WaitForExitAsync(cancel).GetAwaiter().GetResult();
-            return true;
+            if (cancel.WaitHandle.WaitOne(LookEvery)) return false;
+            if (ProcessSnapshot.Started(game.ProcessId, game.Name) != started) break;
         }
-        catch (ArgumentException) { return true; }               // already closed
-        catch (OperationCanceledException) { return false; }
-        catch (InvalidOperationException) { return true; }
-        catch (System.ComponentModel.Win32Exception) { return true; }
+        return true;
     }
 
-    private static string NameOf(int pid)
-    {
-        try
-        {
-            using var p = Process.GetProcessById(pid);
-            return p.ProcessName + ".exe";
-        }
-        catch (Exception e) when (e is ArgumentException or InvalidOperationException) { return $"process {pid}"; }
-    }
+    private static readonly TimeSpan LookEvery = TimeSpan.FromSeconds(10);
+
+    private static string NameOf(int pid) => ProcessSnapshot.Take().GetValueOrDefault(pid)?.Name ?? $"process {pid}";
 }

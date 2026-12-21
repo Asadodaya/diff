@@ -36,15 +36,19 @@ window.DIFF_SAMPLE = {
               { name: "Secure Boot", value: "On", note: "", level: "none" } ],
       changes: [ { when: "6 Dec 2026", sentence: "BIOS (Gigabyte B450 AORUS ELITE): updated from F62c to F68d (at 08:47)", level: "none" },
                  { when: "2 Dec 2026", sentence: "Graphics driver: NVIDIA GeForce RTX 2070 SUPER: updated from 621.40 to 621.47 (at 10:52)", level: "none" } ] },
-    games: [ { name: "VALORANT", exe: "VALORANT-Win64-Shipping.exe", played: "2.4 hours this week",
-      verdict: "You played VALORANT 4 times in the last 7 days, 2.4 hours in all. All on graphics driver 621.47 and BIOS F68d.",
+    games: [ { name: "Example campaign game", exe: "ExampleCampaign.exe", played: "2.4 hours this week",
+      verdict: "You played Example campaign game 4 times in the last 7 days, 2.4 hours in all. All on graphics driver 621.47 and BIOS F68d.",
       sessions: [ { at: "2026-12-10T16:50:00", when: "10 Dec, 16:50", length: "48 min", driver: "621.47", bios: "F68d", fps: "251", low1: "174", stutters: "1.2",
         timeline: { step: "30 seconds", slowOver: "10 ms", sentence: "58 slow frames in 48 minutes. The most, 9, came in the 30 seconds from 17:21.",
           bars: Array.from({ length: 96 }, (_, i) => ({ from: `${String(16 + Math.floor((50 + i / 2) / 60)).padStart(2, "0")}:${String(Math.floor((50 + i / 2) % 60)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`,
             slow: [0, 0, 1, 0, 3, 0, 0, 2, 9, 4, 0, 1][i % 12] * (i > 55 && i < 70 ? 1 : i % 5 === 0 ? 1 : 0), worst: 6 + (i % 7) * 4, fps: 246 + (i % 5) })) } }, { when: "6 Dec, 12:44", length: "12 min", driver: "621.47", bios: "F68d" } ],
-      score: { measured: false, state: "Not measured (you haven't been asked yet)", antiCheat: "This game has anti-cheat, so it needs a separate yes after a warning." } } ],
+      score: { measured: true, blocked: false, state: "Measured while you play", antiCheat: null } },
+      { name: "VALORANT", exe: "VALORANT-Win64-Shipping.exe", played: "1 hour this week",
+        verdict: "You played VALORANT once in the last 7 days, 1 hour in all. On graphics driver 621.47 and BIOS F68d.",
+        sessions: [ { at: "2026-12-09T18:00:00", when: "9 Dec, 18:00", length: "1 hour", driver: "621.47", bios: "F68d" } ],
+      score: { measured: false, blocked: true, state: "Never measured", antiCheat: "Diff doesn't measure games with anti-cheat, or games it can't check for it. While this game runs, Diff measures nothing." } } ],
     others: "Diff also paused for apps that aren't games, because they used a lot of the graphics card: Wootility.exe (1 time, 1.4 hours; used 88% of the graphics card).",
-    note: "Frame rate, 1% lows and stutters per game come from Diff's gaming score: only for games you said yes to (on the game's page), counted from outside the game with Windows' own frame records. For other games Diff measures nothing while you play."
+    note: "Frame rate, 1% lows and stutters per game come from Diff's gaming score: only for games without anti-cheat that you said yes to (on the game's page), counted from outside the game with Windows' own frame records. For other games Diff measures nothing while you play."
   },
   hardware: {
     card: "NVIDIA GeForce RTX 2070 SUPER",

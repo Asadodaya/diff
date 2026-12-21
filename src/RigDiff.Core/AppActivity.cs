@@ -52,7 +52,9 @@ public sealed class AppDayRecorder
                         acc.Cpu += (s.ProcessorTime - before.ProcessorTime).TotalSeconds;
                 acc.Sampled += gap;
             }
-            if (!_descriptions.ContainsKey(app.Key)) _descriptions[app.Key] = DescriptionOf(app.First().ProcessId);
+            if (!_descriptions.ContainsKey(app.Key)) _descriptions[app.Key] =
+                NeverTouch.IsAntiCheat(null, app.First().Name) || GameDetector.RecognizedGames().Contains(app.First().Name)
+                    ? null : DescriptionOf(app.First().ProcessId); // games and anti-cheat: not even asked for their name
         }
         _last = snapshot;
         _lastAt = at;
