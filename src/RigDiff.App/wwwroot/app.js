@@ -29,7 +29,7 @@
   const G = { home: "", updates: "", apps: "", gaming: "", buff: "", drive: "", chip: "", mem: "", shield: "",
     plug: "", start: "", box: "", go: "", back: "", done: "", lock: "", speed: "", virt: "", win: "", warn: "" };
   const PAGES = [["home", "Home", "k1"], ["updates", "Updates", "k2"], ["apps", "Apps", "k3"], ["gaming", "Gaming", "k4t"], ["power", "Power", "k2"], ["buff", "Buff", "buff"]];
-  G.power = "\uE83F"; G.battery = "\uE83F"; G.moon = "\uE708"; G.settings = "\uE713";
+  G.power = "\uE83F"; G.battery = "\uE83F"; G.moon = "\uE708"; G.settings = "\uE713"; G.coffee = "\uEC32";
   const G2 = { history: "\uE81C", trash: "\uE74D", folder: "\uE8B7", like: "\uE8E1", clock: "\uE823", wait: "\uE916", none: "\uE738", scan: "\uE721", eye: "\uE7B3" };
   const TILE = { store: [G.box, "k1"], desktop: [G.box, "k2"], windows: [G.win, "k3"], driver: [G.chip, "k4"], program: [G.apps, "k3"], game: [G.gaming, "k4"] };
 
@@ -114,6 +114,13 @@
     t.classList.add("out");
     setTimeout(() => { tick++; showTick(); t.classList.remove("out"); }, 350);
   }, 10000);
+  // Three wavy lines of steam above the coffee cup; app.css moves them.
+  function steam() {
+    const make = (tag, attrs) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const s = make("svg", { class: "steam", viewBox: "0 0 11 9", "aria-hidden": "true" });
+    for (const x of [2, 5.5, 9]) s.append(make("path", { d: `M${x} 8.5 q-1.6 -2 0 -4 t0 -4` }));
+    return s;
+  }
   function renderSide() {
     const nav = document.getElementById("nav");
     const count = data && !data.error ? flagged().length : 0;
@@ -135,7 +142,15 @@
     own.replaceChildren(el("b", null, s.running ? "Checking your updates" : "Not checking"),
       s.running ? ticker : "Diff's background service isn't running, so new updates aren't checked.");
     showTick();
-    document.getElementById("ver").textContent = data && data.version ? `Version ${data.version}` : "";
+    const ver = document.getElementById("ver");
+    ver.replaceChildren(data && data.version ? `Version ${data.version}` : "");
+    // A small cup beside the version (founder, Dec 24, 2026: very subtle, no page). Optional; unlocks nothing; never pops up.
+    if (data && data.coffee) {
+      const cup = btn("cup", () => post({ type: "openCoffee" }), steam(), glyph(G.coffee));
+      cup.title = "Buy us a coffee (opens buymeacoffee.com in your browser)";
+      cup.setAttribute("aria-label", cup.title);
+      ver.append(cup);
+    }
     document.getElementById("themes").replaceChildren(...[["auto", "Auto"], ["day", "Day"], ["rose", "Rose"], ["night", "Night"]].map(([id, name]) => {
       const b = btn(null, () => { theme = id; try { localStorage.setItem("theme", id); } catch { /* not kept */ } applyTheme(); renderSide(); }, name);
       b.setAttribute("aria-pressed", String(id === theme));
@@ -792,7 +807,7 @@
     if (view && !buffSeen) { buffSeen = true; post({ type: "getBuff" }); }
     if (noBuff()) return [card(el("h1", null, "Buff is coming soon"),
       el("p", "soft", "Buff will clean up your PC: memory, leftover drivers and programs, background apps. Each change only after your yes, each with Undo, never while a game runs, and never anti-cheat, security software or Windows' own parts."),
-      el("p", "soft mt", "Diff itself stays free: every update checked and scored, nothing sent anywhere."))];
+      el("p", "soft mt", "Buff will be free for everyone, like Diff. Nothing is sent anywhere."))];
     return buffFull();
   }
   const empty = (title, text) => el("section", "card empty", el("h1", null, title), el("p", null, text));

@@ -221,6 +221,7 @@ internal static class Program
                     string json = await Task.Run(HeadsUpData.BuildJson);
                     core.PostWebMessageAsJson(json);
                 }
+                else if (request == "openCoffee") Coffee.Open(); // one fixed address, only on a click
                 else if (request == "openSource")
                 {
                     // Opens a heads-up's source in the person's own browser, when they click it.

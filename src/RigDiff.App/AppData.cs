@@ -280,6 +280,7 @@ internal static class AppData
             hardware = HardwareData.Build(db),
             power = power is null ? null : power.Build(db, stored ?? []),
             icons = icons.Used,
+            coffee = Coffee.Ready,
             service = new
             {
                 running = status is not null && DateTime.Now - status.LastCheck < TimeSpan.FromMinutes(15) && status.State != "Stopped",

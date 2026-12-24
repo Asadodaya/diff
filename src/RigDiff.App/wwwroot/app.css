@@ -182,3 +182,8 @@ h2.big { font-size: 18px; } h2.sp { margin-top: 26px; }
 /* Founder, Dec 16, 2026: every page's header card the same height; long names fit in two lines, the rest in the tooltip. */
 .dh { min-height: 154px; } .dh h1, .dh p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .mv .v { white-space: nowrap; }
+.side .ver .cup { margin-left: 4px; padding: 3px 5px; border-radius: 4px; color: inherit; vertical-align: middle; line-height: 1; } .side .ver .cup .i { font-size: 13px; } .side .ver .cup:hover { background: var(--hover); color: var(--ink); }
+.side .ver .cup { position: relative; } .steam { position: absolute; left: 5px; bottom: calc(100% - 5px); width: 11px; height: 9px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; pointer-events: none; }
+.steam path { opacity: 0; animation: steam 3s ease-in-out infinite; } .steam path:nth-child(2) { animation-delay: .5s; } .steam path:nth-child(3) { animation-delay: 1s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .85; } 80%, 100% { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .6; } }
