@@ -4,7 +4,7 @@
 
 Free and open source. Diff watches Windows, driver and app updates and tells you in plain words what each one changed: drive writes, memory, processor, start-up, games. Everything stays on your PC; nothing is sent anywhere.
 
-*Coming soon: **Buff**, optional clean-ups you approve one by one, each with Undo. Free for everyone.*
+*Coming soon: **Buff**, optional clean-ups you approve one by one, each with Undo. Nothing is paid: Diff and Buff are both free, with every feature included.*
 
 **Status:** beta. It works on the PCs it has been tested on; expect rough edges. Tested so far on Windows 11 with an NVIDIA graphics card; laptops and AMD or Intel graphics are next.
 
