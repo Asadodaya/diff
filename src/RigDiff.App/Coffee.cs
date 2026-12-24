@@ -7,7 +7,7 @@ namespace RigDiff.App;
 internal static class Coffee
 {
     /// <summary>The Buy Me a Coffee page. While it's empty, Diff doesn't show the cup at all.</summary>
-    public static readonly string Url = "";
+    public static readonly string Url = "https://buymeacoffee.com/asadodaya";
 
     public static bool Ready => Url.StartsWith("https://buymeacoffee.com/", StringComparison.Ordinal);
 
