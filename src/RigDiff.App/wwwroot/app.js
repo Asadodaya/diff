@@ -807,7 +807,7 @@
     if (view && !buffSeen) { buffSeen = true; post({ type: "getBuff" }); }
     if (noBuff()) return [card(el("h1", null, "Buff is coming soon"),
       el("p", "soft", "Buff will clean up your PC: memory, leftover drivers and programs, background apps. Each change only after your yes, each with Undo, never while a game runs, and never anti-cheat, security software or Windows' own parts."),
-      el("p", "soft mt", "Nothing is paid: Buff will be free for everyone, like Diff. Nothing is sent anywhere."))];
+      el("p", "soft mt", "Buff will be free, just like Diff, and everything stays on your PC."))];
     return buffFull();
   }
   const empty = (title, text) => el("section", "card empty", el("h1", null, title), el("p", null, text));
