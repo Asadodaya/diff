@@ -63,4 +63,4 @@ Tests: `cd tests; dotnet run PcScoreTests.cs` (each file in `tests` runs on its 
 See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 ## Licence
-[Apache 2.0](LICENSE). Made by Asadodaya.
+[Apache 2.0](LICENSE). Made by Asadodaya, the studio of Md. Arfathulla Khan.
